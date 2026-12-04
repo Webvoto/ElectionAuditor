@@ -10,6 +10,7 @@ export interface SessionModel {
 	secondaryIdentifierLabel: string | null;
 	declarantIdentifierLabel: string | null;
 	memberLabel: string;
+	votingReceiptLabel: string | null;
 	timeZone: string;
 }
 
