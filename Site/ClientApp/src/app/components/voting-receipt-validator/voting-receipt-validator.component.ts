@@ -30,6 +30,8 @@ export class VotingReceiptValidatorComponent implements OnInit {
 	session: SessionModel | null = null;
 	receipt: ReceiptModel | null = null;
 	result: ValidationResults | null = null;
+	// The Voting Receipt as the Subscription names it, lowercased to sit mid-sentence: every name it may take starts with a common noun
+	title: string = this.getTitle(null);
 
 	readonly messages: ValidationMessages = {
 		[ValidationResults.Valid]: 'Comprovante válido',
@@ -50,8 +52,14 @@ export class VotingReceiptValidatorComponent implements OnInit {
 			(document, session) => this.readReceipt(document, session),
 		);
 		this.session = checked.session;
+		this.title = this.getTitle(this.session);
 		this.receipt = checked.content;
 		this.result = checked.result;
+	}
+
+	private getTitle(session: SessionModel | null) {
+		const name = session?.votingReceiptLabel || 'Comprovante de participação';
+		return `Validação de ${name.charAt(0).toLowerCase()}${name.slice(1)}`;
 	}
 
 	private readReceipt(document: QRDocument, session: SessionModel | null): ReceiptModel {
